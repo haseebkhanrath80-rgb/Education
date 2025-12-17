@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkhidmat Education Services</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#FFCB11',
+                            red: '#E31E24',
+                            green: '#00843D',
+                            blue: '#005691',
+                            pink: '#EC008C',
+                            dark: '#1A1A1A',
+                            light: '#F8F9FA'
+                        }
+                    },
+                    container: {
+                        center: true,
+                        padding: '1rem',
+                        screens: {
+                            sm: '640px',
+                            md: '768px',
+                            lg: '1024px',
+                            xl: '1280px',
+                            '2xl': '1280px',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dropdown:hover .dropdown-menu { display: block; }
+        .service-checkbox:checked + div { border-color: #EC008C; background-color: #FDF2F8; }
+        .service-checkbox:checked + div svg { color: #EC008C; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+  
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-[50vh] md:h-[60vh] lg:h-[70vh] flex items-end justify-center overflow-hidden">
+        <img src="https://alkhidmat.org/images/education-banner.jpg" alt="Education Banner" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        <div class="container relative z-10 pb-16 text-white">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Education</h1>
+            <p class="text-lg md:text-xl font-light max-w-2xl drop-shadow">Empowering the next generation through knowledge and skills.</p>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="py-16 bg-white relative">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Left: Title -->
+                <div class="md:w-1/3">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                        Our <span class="text-brand-pink">Services</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Select a service to make a donation and better the life of a child. Your contribution creates a lasting impact.
+                    </p>
+                    <div class="bg-brand-pink/10 p-6 rounded-xl border border-brand-pink/20">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-700 font-semibold">Total Donation</span>
+                            <span class="text-2xl font-bold text-brand-pink">PKR <span id="selection-total">0</span></span>
+                        </div>
+                        <button onclick="addToCart()" class="w-full bg-brand-pink text-white py-3 rounded-lg font-bold hover:bg-pink-600 transition shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Options -->
+                <div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Service Item -->
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="4000" data-name="School Supplies">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">School Supplies</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 4,000</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="108000" data-name="Scholarships">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">Scholarships (Annual)</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 108,000</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="42000" data-name="Child Protection">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">Child Protection (Annual)</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 42,000</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="100000" data-name="School Library">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">School Library (Monthly)</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 100,000</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="500000" data-name="Chaunra Schools">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">Chaunra Schools</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 500,000</div>
+                        </div>
+                    </label>
+
+                    <label class="cursor-pointer group relative">
+                        <input type="checkbox" class="service-checkbox hidden" value="15000000" data-name="Resource Center">
+                        <div class="border-2 border-gray-200 rounded-xl p-5 hover:border-brand-pink/50 transition bg-white h-full flex flex-col justify-between group-hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-gray-800 text-lg group-hover:text-brand-pink transition">Resource Center - Madrisa</span>
+                                <i class="fa-solid fa-circle-check text-gray-200 text-xl transition"></i>
+                            </div>
+                            <div class="text-brand-pink font-bold text-xl">PKR 15,000,000</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-gray-50 border-y border-gray-200">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-center">
+                <!-- Stat Item -->
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                        <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/169381231164f586578e2b2.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="86">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Child Protection Centers</div>
+                </div>
+
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                         <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/169381228664f5863e3ef16.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="99">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Skills Development</div>
+                </div>
+
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                         <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/169381226164f586256d0a6.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="64">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Alkhidmat Schools</div>
+                </div>
+
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                         <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/169381223764f5860d00d9a.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="1341">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Scholarships</div>
+                </div>
+
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                         <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/169381220864f585f0b5d9a.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="1">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Hostels</div>
+                </div>
+
+                <div class="group">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition duration-300">
+                         <img src="https://alkhidmat.org/backend/images/modules/education/area-of-working/17370969776789ff1122952.svg" class="w-10 h-10" alt="Icon">
+                    </div>
+                    <div class="text-3xl font-extrabold text-brand-pink mb-1 counter" data-target="20615">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Beneficiaries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Info -->
+    <section class="py-20 relative bg-cover bg-center bg-fixed" style="background-image: url('https://alkhidmat.org/images/education-banner.jpg');">
+        <div class="absolute inset-0 bg-blue-900/80"></div>
+        <div class="container mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-6">Alkhidmat Education Program</h2>
+                <div class="max-w-4xl mx-auto text-gray-200 text-lg leading-relaxed">
+                    <p>Undeniably, the role of education in transforming the lives of people is crucially important. Our current literacy rate is 56 percent which means that half of our country is illiterate. An estimated 22 million children majority of them girls are not going to school. Alkhidmat Foundation believes that every child deserves to be better educated, nourished, and groomed.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden rounded-xl bg-white shadow-xl">
+                    <img src="https://alkhidmat.org/backend/images/projects/thumbnails/169321587664ec6c846dbec.jpg" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700" alt="Schools">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-0 transition">Alkhidmat Schools</h3>
+                        <a href="#" class="text-brand-yellow font-medium text-sm hover:underline opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden rounded-xl bg-white shadow-xl">
+                    <img src="https://alkhidmat.org/backend/images/projects/thumbnails/169330471064edc786cdce8.jpg" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700" alt="Scholarships">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-0 transition">Scholarships</h3>
+                        <a href="#" class="text-brand-yellow font-medium text-sm hover:underline opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden rounded-xl bg-white shadow-xl">
+                    <img src="https://alkhidmat.org/backend/images/projects/thumbnails/169330476164edc7b9be964.jpg" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700" alt="Skills">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-0 transition">Skills Development</h3>
+                        <a href="#" class="text-brand-yellow font-medium text-sm hover:underline opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="group relative overflow-hidden rounded-xl bg-white shadow-xl">
+                    <img src="https://alkhidmat.org/backend/images/projects/thumbnails/169330479364edc7d938963.jpg" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700" alt="Protection">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-0 transition">Child Protection</h3>
+                        <a href="#" class="text-brand-yellow font-medium text-sm hover:underline opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition duration-300">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories (Slider Placeholder) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800">Success <span class="text-brand-pink">Stories</span></h2>
+            </div>
+            
+            <div class="flex overflow-x-auto snap-x space-x-6 pb-6">
+                <div class="snap-center shrink-0 w-full md:w-1/2 lg:w-1/3">
+                    <div class="aspect-video bg-gray-200 rounded-xl overflow-hidden shadow-lg">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/BmroMOPiiog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="snap-center shrink-0 w-full md:w-1/2 lg:w-1/3">
+                    <div class="aspect-video bg-gray-200 rounded-xl overflow-hidden shadow-lg">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/GQGGr5IXdZs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+                 <div class="snap-center shrink-0 w-full md:w-1/2 lg:w-1/3">
+                    <div class="aspect-video bg-gray-200 rounded-xl overflow-hidden shadow-lg">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/HrmVOu8JNfI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events -->
+    <section class="py-16 bg-brand-blue/5">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Column 1: Latest News -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <h3 class="text-xl font-bold text-gray-800 border-b-2 border-brand-pink pb-4 -mb-4.5 inline-block">Latest News</h3>
+                        <a href="#" class="text-sm text-brand-blue hover:text-brand-pink">View All</a>
+                    </div>
+                    <div class="space-y-6">
+                        <!-- News Item -->
+                        <div class="flex space-x-4">
+                            <img src="https://alkhidmat.org/backend/images/blog_images/174210885367d678b5e902e.jpeg" class="w-24 h-24 object-cover rounded-lg" alt="News">
+                            <div>
+                                <span class="text-xs text-brand-pink font-semibold">March 16, 2025</span>
+                                <h4 class="font-bold text-gray-800 hover:text-brand-blue transition text-sm leading-snug mt-1">
+                                    <a href="#">World Orphans Day: Partner With Alkhidmat to Change Lives</a>
+                                </h4>
+                                <a href="#" class="text-xs text-gray-500 mt-2 block hover:underline">Read more ></a>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <img src="https://alkhidmat.org/backend/images/blog_images/174134377267cacc1cdb968.jpg" class="w-24 h-24 object-cover rounded-lg" alt="News">
+                            <div>
+                                <span class="text-xs text-brand-pink font-semibold">March 7, 2025</span>
+                                <h4 class="font-bold text-gray-800 hover:text-brand-blue transition text-sm leading-snug mt-1">
+                                    <a href="#">A New Chapter: Alkhidmat Welcomes Palestinian Students</a>
+                                </h4>
+                                <a href="#" class="text-xs text-gray-500 mt-2 block hover:underline">Read more ></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Events -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-4">
+                         <span class="border-b-2 border-brand-pink pb-4 -mb-4.5 inline-block">Events</span>
+                    </h3>
+                    <div class="relative group rounded-xl overflow-hidden border">
+                         <div class="bg-gray-100 p-4">
+                             <img src="https://alkhidmat.org/backend/images/events/1737354390678dec96ce2f3.png" class="w-full h-32 object-contain" alt="Event">
+                         </div>
+                         <div class="p-4">
+                             <span class="bg-red-100 text-red-600 px-2 py-1 text-xs font-bold rounded">Closed</span>
+                             <h4 class="font-bold mt-2">Bano Qabil Entry Test</h4>
+                             <p class="text-sm text-gray-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Jafrabad</p>
+                         </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                         <h3 class="text-xl font-bold text-gray-800 mb-4">Alkhidmat LIVE</h3>
+                         <div class="aspect-video rounded-lg overflow-hidden relative group">
+                             <img src="https://i.ytimg.com/vi/moovzAYVjGs/hqdefault.jpg" class="w-full h-full object-cover">
+                             <div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition">
+                                 <i class="fa-brands fa-youtube text-red-600 text-5xl bg-white rounded-full p-1"></i>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Social Stream -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                     <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-4">
+                         <span class="border-b-2 border-brand-pink pb-4 -mb-4.5 inline-block">Social Stream</span>
+                    </h3>
+                    <div class="flex space-x-2 mb-4">
+                        <button class="flex-1 bg-brand-blue text-white py-2 rounded-lg text-sm font-bold"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                        <button class="flex-1 bg-gray-100 text-gray-600 py-2 rounded-lg text-sm font-bold hover:bg-gray-200"><i class="fa-brands fa-twitter"></i> Twitter</button>
+                    </div>
+                    <div class="border rounded-lg h-80 flex items-center justify-center bg-gray-50 text-gray-400">
+                        <p>Social Feed Placeholder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="h-96 w-full bg-gray-200 relative">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d435521.9566367554!2d74.05419769068213!3d31.48263522627715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1647854623101!5m2!1sen!2s" width="100%" height="100%" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+   
+
+              
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
