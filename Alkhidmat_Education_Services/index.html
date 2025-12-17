@@ -10,7 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- change -->
+      <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alkhidmat Header Clone</title>
+    <!-- Tailwind CSS via CDN (for quick setup with Vite you can also install via npm) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for social icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
     <script>
         tailwind.config = {
             theme: {
@@ -63,7 +73,218 @@
 </head>
 <body class="font-sans text-gray-800 antialiased bg-gray-50">
 
-  
+   <style>
+     nav ul li::before {
+  content: " ⌃ ";   /* left arrow sign */
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: opacity 0.3s ease, left 0.3s ease;
+  color: #ffcc00;
+}
+
+nav ul li:hover::before {
+  opacity: 1;
+  left: -30px; /* slide arrow in */
+}
+
+   </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow">
+      <!-- Top bar -->
+<div class="flex justify-between items-center px-4 py-2 text-sm bg-[#0060AE]">
+  <!-- Left side: Contact info -->
+  <div class="flex items-center space-x-4">
+    <span class="text-[#ffffff] flex items-center">
+      📧 info@alkhidmat.org
+    </span>
+    <span class="text-[#ffffff] flex items-center">
+      📞 0800 44448
+    </span>
+  </div>
+  <!-- Right side: Social icons + Buttons  -->
+  <div class="flex items-center space-x-4">
+    <!-- Social icons -->
+    <div class="flex space-x-3 text-[#ffffff]">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <!-- Buttons -->
+    <a href="#" class="bg-red-600 text-white px-3 py-1 rounded text-xs font-medium hover:bg-red-700">
+      Give Zakat
+    </a>
+    <a href="#" class="bg-[ffffff] text-white px-3 py-1 rounded text-xs font-medium hover:bg-gray-700">
+      International Partners
+    </a>
+  </div>
+</div>
+
+      <!-- Main nav -->
+      <div class="flex justify-between items-center px-6 py-3">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2 border-radius rounded-full">
+          <img
+            src="/src/images/Alkhidmat_Foundation_Pakistan.png"
+            alt="Logo"
+            class="h-12"
+          />
+         
+        </div>
+
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Navigation Menu</title>
+  <style>
+    /* Basic styling */
+    body {
+      font-family: 'inter',sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Top navigation bar */
+    .navbar {
+      display: flex;
+    }
+
+    .navbar > li {
+      list-style: none;
+      position: relative;
+    }
+
+    .navbar > li > a {
+      display: block;
+      padding: 14px 20px;
+      color: rgb(63, 54, 54);
+      text-decoration: none;
+    }
+
+    .navbar > li > a:hover {
+      background-color: #619cf5;
+    }
+
+    /* Dropdown menu */
+    .navbar li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #e6e0e0;
+      min-width: 180px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .navbar li ul li {
+      list-style: none;
+    }
+
+    .navbar li ul li a {
+      display: block;
+      padding: 12px;
+      color: rgb(46, 39, 39);
+      text-decoration: none;
+    }
+
+    .navbar li ul li a:hover {
+     background-color: #9c9a9a;
+    }
+
+    /* Show dropdown on hover */
+    .navbar li:hover ul {
+      display: block;
+    }
+
+    /* Arrow styling */
+    .navbar > li > a::after {
+      content: " ⌄";
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+  <ul class="navbar">
+    <li><a href="#">Appeals</a>
+      <ul>
+        <li><a href="src/pages/apeal for gaza/rebuild-gaza-page.html">Rebuilt Gaza 2026</a></li>
+        <li><a href="#">Palisten Emergency Appeal</a></li>
+        
+      </ul>
+    </li>
+    <li><a href="#">Islamic Giving</a>
+      <ul>
+        <li><a href="src/pages/islamicgivings/zakat.html">Zakat</a></li>
+        <li><a href="#">Sadqah</a></li>
+        <li><a href="#">Fidya</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Our Work</a>
+      <ul>
+        <li><a href="/src/pages/apeal/diseaster management.html">Disaster Management</a></li>
+        <li><a href="/src/pages/health/health.html">Health</a></li>
+        <li><a href="/src/pages/apeal/education/education.html">Education</a></li>
+        <li><a href="#">Wash</a></li>
+          <li><a href="#">Orphan Care Program</a></li>
+        <li><a href="#">Aghosh Home</a></li>
+        <li><a href="#">Islamic Microfinance</a></li>
+        <li><a href="#">Comunity Services</a></li>
+         <li><a href="#">Bano Qabil</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Take Action</a>
+      <ul>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#"> Ways TO Donate</a></li>
+        <li><a href="#">Become a Volunteer</a></li>
+        <li><a href="#">Digital Volunteer</a></li>
+         <li><a href="#">International Partners</a></li>
+          <li><a href="#">Procurement</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Media</a>
+      <ul>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Downloads</a></li>
+        <li><a href="#">Videos</a></li>
+        <li><a href="#">Media Coverage</a></li>
+      </ul>
+    </li>
+  </ul>
+</body>
+</html>
+
+        <!-- Buttons -->
+        <div class="flex space-x-3">
+          <button class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
+            Rebuild Gaza 🚨
+          </button>
+          <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+            Donate Now ➜
+          </button>
+        </div>
+      </div>
+    </header>
+   <!-- <button class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+            Give Zakat
+          </button>-->
+
+    <!-- Example JS (Vite will bundle this) -->
+    <script type="module">
+      // Example: Notification icon toggle
+      const donateBtn = document.querySelector("button.bg-blue-600");
+      donateBtn.addEventListener("click", () => {
+        alert("Redirecting to donation page...");
+      });
+    </script>
 
     <!-- Hero Section -->
     <header class="relative w-full h-[50vh] md:h-[60vh] lg:h-[70vh] flex items-end justify-center overflow-hidden">
